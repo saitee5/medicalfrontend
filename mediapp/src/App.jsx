@@ -1,26 +1,51 @@
-import { useState } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Login from './pages/Login';
-import AppLayout from './layouts/AppLayout';
-import Dashboard from './pages/Dashboard';
-import SoapNoteEditor from './pages/SoapNoteEditor';
-import LiveConsultation from './pages/LiveConsultation';
-import PatientSummary from './pages/PatientSummary';
+import { useState } from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Login from "./components/pages/Login";
+import Dashboard from "./components/pages/Dashboard";
+import SoapNoteEditor from "./components/pages/SoapNoteEditor";
+import LiveConsultation from "./components/pages/LiveConsultation";
+import PatientSummary from "./components/pages/PatientSummary";
+import AppLayout from "./Layouts/AppLayout";
 
 function App() {
+  const [doctorInfo, setDoctorInfo] = useState(null);
+
+  const handleLogin = (info) => {
+    setDoctorInfo(info);
+  };
+
   return (
     <BrowserRouter>
-    <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route element={< AppLayout />} /> 
-      <Route path="/ Dashboard" element={< Dashboard />} />
-      <Route path="/Soapnotes/:id" element={< SoapNoteEditor  />} />
-      <Route path="/Live-scribe" element={< LiveConsultation />} />
-      <Route path="/patients/:id" element={< PatientSummary />} />
-      
-      
-    </Routes>
+      <Routes>
+        <Route
+          path="/"
+          element={<Navigate to={doctorInfo ? "/Dashboard" : "/login"} />}
+        />
+
+        <Route
+          path="/login"
+          element={
+            doctorInfo ? (
+              <Navigate to="/Dashboard" />
+            ) : (
+              <Login onLogin={handleLogin} />
+            )
+          }
+        />
+
+        <Route
+          element={
+            doctorInfo ? <AppLayout doctorInfo={doctorInfo} /> : <Navigate to="/login" />
+          }
+        >
+          <Route path="/Dashboard" element={<Dashboard />} />
+          <Route path="/soapnotes/:id" element={<SoapNoteEditor />} />
+          <Route path="/live-scribe" element={<LiveConsultation />} />
+          <Route path="/patients/:id" element={<PatientSummary />} />
+        </Route>
+      </Routes>
     </BrowserRouter>
   );
 }
+
 export default App;
