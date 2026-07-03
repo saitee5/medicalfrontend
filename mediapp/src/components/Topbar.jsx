@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   Search,
   Bell,
@@ -45,7 +46,7 @@ export default function Topbar({ doctorInfo, alertsCount = 0 }) {
 
   return (
     <header className="h-16 bg-white border-b border-slate-200/80 px-6 flex items-center justify-between shrink-0">
-      {/* Search */}
+     
       <form onSubmit={handleSearchSubmit} className="flex-1 max-w-md">
         <div className="relative">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -62,9 +63,12 @@ export default function Topbar({ doctorInfo, alertsCount = 0 }) {
  
       <div className="flex items-center gap-6 ml-6">
         <nav className="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-500">
-          <button className="hover:text-slate-800 transition-colors">
-            Directives
-          </button>
+          <Link
+             to="/directives"
+                   className="hover:text-slate-800 transition-colors"
+          >
+              Directives
+              </Link>
           <button
             onClick={handleAlertsClick}
             className="flex items-center gap-1.5 hover:text-slate-800 transition-colors"
@@ -76,9 +80,12 @@ export default function Topbar({ doctorInfo, alertsCount = 0 }) {
               </span>
             )}
           </button>
-          <button className="hover:text-slate-800 transition-colors">
+            <Link
+             to="/history"
+              className="hover:text-slate-800 transition-colors"
+            >
             History
-          </button>
+          </Link>
         </nav>
 
         <div className="flex items-center gap-3">

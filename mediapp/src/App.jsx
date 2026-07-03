@@ -6,6 +6,8 @@ import SoapNoteEditor from "./components/pages/SoapNoteEditor";
 import LiveConsultation from "./components/pages/LiveConsultation";
 import PatientSummary from "./components/pages/PatientSummary";
 import AppLayout from "./Layouts/AppLayout";
+import Directives from "./components/pages/Directives";
+import History from "./components/pages/History";
 
 function App() {
   const [doctorInfo, setDoctorInfo] = useState(null);
@@ -42,6 +44,8 @@ function App() {
           <Route path="/soapnotes/:id" element={<SoapNoteEditor />} />
           <Route path="/live-scribe" element={<LiveConsultation />} />
           <Route path="/patients/:id" element={<PatientSummary />} />
+          <Route path="/directives" element={<Directives />} />
+          <Route path="/History" element={<History />} />
         </Route>
       </Routes>
     </BrowserRouter>
